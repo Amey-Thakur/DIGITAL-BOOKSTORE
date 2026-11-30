@@ -116,7 +116,7 @@ if (!isset($_SESSION['user']))
          * Synchronizes the requested category with the session state.
          */
         if (isset($_GET['value'])) {
-            $_SESSION['category'] = $_GET['value'];
+            $_SESSION['category'] = mysqli_real_escape_string($con, $_GET['value']);
         }
         $category = $_SESSION['category'];
 

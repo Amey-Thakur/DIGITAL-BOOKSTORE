@@ -116,7 +116,7 @@ if (!isset($_SESSION['user']))
          * to allow for consistent filtering during sorting operations.
          */
         if (isset($_GET['value'])) {
-            $_SESSION['author'] = $_GET['value'];
+            $_SESSION['author'] = mysqli_real_escape_string($con, $_GET['value']);
         }
         $author = $_SESSION['author'];
 
